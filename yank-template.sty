@@ -1,0 +1,215 @@
+% ============================================================
+% yank-template.sty
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yank-template}[2026/07/22 Yank Solutions - Especificacao Funcional]
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[a4paper,top=3.2cm,bottom=3cm,left=2.2cm,right=2.2cm,footskip=2.3cm]{geometry}
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{fancyhdr}
+\RequirePackage{eso-pic}
+\RequirePackage{tikz}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{longtable}
+\RequirePackage{enumitem}
+\RequirePackage{helvet}
+\RequirePackage{titlesec}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{hyperref}
+\RequirePackage{ragged2e}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{yankblue}{HTML}{2C18B1}
+\definecolor{yankcyan}{HTML}{0ABAEE}
+\definecolor{yanknavy}{HTML}{0A2A49}
+\definecolor{yankdark}{HTML}{1B1B1B}
+\definecolor{yankgray}{HTML}{6E6E6E}
+
+\definecolor{obsbg}{HTML}{FFF8E0}
+\definecolor{obsborder}{HTML}{E6A000}
+\definecolor{obslabel}{HTML}{B36B00}
+
+\definecolor{pendbg}{HTML}{FDEBEA}
+\definecolor{pendborder}{HTML}{D64541}
+
+\definecolor{printbg}{HTML}{F1F5F8}
+\definecolor{printborder}{HTML}{B0B0B0}
+
+\newcommand{\ProjectCode}{[CODIGO\_PROJETO]}
+\newcommand{\ProjectTitle}{[NOME DO PROCESSO]}
+\newcommand{\ClientName}{[NOME DO CLIENTE]}
+\newcommand{\WhatsAppNumber}{+55 (14) 3204-4368}
+\newcommand{\CompanySite}{yanksolutions.com.br}
+
+\newcommand{\YankLogoPath}{assets/logo_medium.png}
+\newcommand{\YankLogoCoverPath}{assets/logo_small.png}
+\newcommand{\YankHeaderStripes}{assets/header_stripes.png}
+\newcommand{\YankSevenArc}{assets/big_seven_arc.png}
+\newcommand{\YankFooterArc}{assets/footer_arc_whatsapp.png}
+\newcommand{\YankWhatsIcon}{assets/whatsapp_icon.png}
+
+\setlength{\headheight}{34pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[R]{\footnotesize\textcolor{yankdark}{É mais que otimizar, \textcolor{yankcyan}{\textbf{é}}}\\[-2pt]
+  \footnotesize\textcolor{yankcyan}{\textbf{inovar!}}}
+\fancyhead[L]{\includegraphics[height=0.9cm]{\YankLogoPath}}
+
+\fancyfoot[C]{\footnotesize\raisebox{-0.05cm}{\includegraphics[height=0.3cm]{\YankWhatsIcon}}\,\textcolor{yankgray}{\WhatsAppNumber}\\[-2pt]\footnotesize\textbf{\CompanySite}}
+\fancyfoot[R]{\footnotesize\textcolor{yankgray}{\thepage}}
+
+\newif\ifyankshowfooterarc
+\yankshowfooterarctrue
+
+\newcommand{\FooterArc}{%
+  \ifyankshowfooterarc
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west, inner sep=0pt] at (current page.south west)
+      {\includegraphics[width=\paperwidth]{\YankFooterArc}};
+  \end{tikzpicture}%
+  \fi
+}
+\AddToShipoutPictureBG{\FooterArc}
+
+\titleformat{\section}
+  {\Large\bfseries\color{yankblue}}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.8em}
+\titleformat{\subsection}
+  {\large\bfseries\color{yankblue}}{\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.6em}
+
+\newcommand{\SectionRule}{\vspace{-0.3em}{\color{yankblue}\hrule height 1.2pt}\vspace{0.8em}}
+
+\newcommand{\YankCover}[1]{%
+  \yankshowfooterarcfalse
+  \begin{titlepage}
+    \thispagestyle{empty}
+
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north west, inner sep=0pt] at (current page.north west)
+        {\includegraphics[width=\paperwidth]{\YankHeaderStripes}};
+    \end{tikzpicture}
+
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north west, inner sep=0pt] at ([xshift=12.6cm,yshift=-5.6cm]current page.north west)
+        {\includegraphics[width=8.38cm]{\YankSevenArc}};
+    \end{tikzpicture}
+
+    \vspace{3.4cm}
+
+    \hspace{1cm}\includegraphics[width=6cm]{\YankLogoCoverPath}
+
+    \vspace{2.2cm}
+    \hspace{1cm}\begin{minipage}{0.75\linewidth}
+    {\color{yankblue}\fontsize{34}{40}\selectfont\bfseries Especificação\\Funcional\par}
+    \vspace{0.6em}
+    \begin{tikzpicture}
+      \node[draw=yankblue, rounded corners=10pt, line width=1.2pt,
+            inner sep=8pt] {\color{yankblue}\bfseries\large \ProjectCode};
+    \end{tikzpicture}
+    \vspace{0.6em}
+
+    {\Large #1\par}
+    \end{minipage}
+
+    \vfill
+    \hspace{1cm}\footnotesize\raisebox{-0.05cm}{\includegraphics[height=0.35cm]{\YankWhatsIcon}}\,\textcolor{yankgray}{\WhatsAppNumber \quad\textbullet\quad \textbf{\CompanySite}}
+    \vspace{1.6cm}
+  \end{titlepage}
+  \yankshowfooterarctrue
+  \setcounter{page}{1}
+}
+
+\newcommand{\TableHeaderColor}{\rowcolor{yankblue}}
+
+\newcommand{\RegistroAlteracoesTable}[1]{%
+  \begin{tabularx}{\linewidth}{@{}p{2.2cm}p{3cm}p{1.5cm}X@{}}
+    \TableHeaderColor
+    \textcolor{white}{\textbf{Data}} & \textcolor{white}{\textbf{Autor}} &
+    \textcolor{white}{\textbf{Versão}} & \textcolor{white}{\textbf{Referência da alteração}} \\
+    \midrule{}
+    #1
+  \end{tabularx}%
+}
+
+\newcommand{\RevisoresTable}[1]{%
+  \begin{tabularx}{\linewidth}{@{}p{4cm}p{3cm}X@{}}
+    \TableHeaderColor
+    \textcolor{white}{\textbf{Nome}} & \textcolor{white}{\textbf{Empresa}} &
+    \textcolor{white}{\textbf{E-mail}} \\
+    \midrule{}
+    #1
+  \end{tabularx}%
+}
+
+\newcommand{\EnvolvidosTable}[1]{%
+  \begin{tabularx}{\linewidth}{@{}p{3cm}p{2.3cm}p{3cm}X@{}}
+    \TableHeaderColor
+    \textcolor{white}{\textbf{Nome}} & \textcolor{white}{\textbf{Empresa}} &
+    \textcolor{white}{\textbf{Função}} & \textcolor{white}{\textbf{E-mail}} \\
+    \midrule{}
+    #1
+  \end{tabularx}%
+}
+
+\newcommand{\StatusExecucaoTable}[1]{%
+  \begin{tabularx}{\linewidth}{@{}p{2.5cm}Xp{4cm}@{}}
+    \TableHeaderColor
+    \textcolor{white}{\textbf{Status}} & \textcolor{white}{\textbf{Descrição}} &
+    \textcolor{white}{\textbf{Próxima ação}} \\
+    \midrule{}
+    #1
+  \end{tabularx}%
+}
+
+\newtcolorbox{obsboxenv}[1][OBS]{
+  colback=obsbg, colframe=obsborder, boxrule=0pt, leftrule=3pt,
+  arc=1pt, outer arc=1pt, boxsep=2pt, left=8pt, right=8pt,
+  top=6pt, bottom=6pt, before skip=6pt, after skip=10pt,
+  fonttitle=\bfseries, coltitle=obslabel,
+  title={#1:}
+}
+\newcommand{\Obs}[2][OBS]{\begin{obsboxenv}[#1] #2 \end{obsboxenv}}
+
+\newcommand{\PrintPlaceholder}[2]{%
+  \begin{center}
+  \fcolorbox{printborder}{printbg}{\parbox[c][3.2cm][c]{0.85\linewidth}{\centering
+    \color{yankgray}\ttfamily [PRINT DA TELA --- Figura #1 -- #2]}}
+  \end{center}
+}
+\newcommand{\PrintImagem}[3]{%
+  \begin{center}
+    \includegraphics[width=0.85\linewidth]{#3}\\[2pt]
+    {\footnotesize\itshape Figura #1 -- #2}
+  \end{center}
+}
+
+\newcommand{\Bloco}[1]{%
+  \vspace{0.6em}
+  \noindent\colorbox{yanknavy}{\parbox{\linewidth}{\color{white}\bfseries\vphantom{Ap}~#1~}}
+  \vspace{0.4em}\par
+}
+
+\newcommand{\Passo}[2]{%
+  \par\vspace{0.5em}\noindent\textbf{#1} \hspace{2pt} #2\par
+}
+
+\newtcolorbox{pendenteenv}{
+  colback=pendbg, colframe=pendborder, boxrule=1pt,
+  arc=2pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=10pt, after skip=10pt,
+  fonttitle=\bfseries\large, coltitle=pendborder,
+  title={[!] PENDENTE DE MAPEAMENTO}
+}
+\newcommand{\PendenteMapeamento}[1]{\begin{pendenteenv} #1 \end{pendenteenv}}
+
+\endinput

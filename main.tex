@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage{yank-template}
+
+% ---------- 1. Dados do projeto (ALTERAR A CADA PROJETO) ----------
+\renewcommand{\ProjectCode}{[CODIGO\_PROJETO]}        % ex: RAC01
+\renewcommand{\ProjectTitle}{[Nome do processo automatizado]}
+\renewcommand{\ClientName}{[Nome do Cliente]}
+
+\begin{document}
+
+% ---------- CAPA ----------
+\YankCover{\ProjectTitle}
+
+% ============================================================
+% 1. CONTROLE DE DOCUMENTO
+% ============================================================
+\section*{Controle de Documento}
+\SectionRule
+
+\subsection*{Registro de alterações}
+\RegistroAlteracoesTable{
+  {}DD/MM/AAAA & Nome do autor & 1.0 & Criação do documento \\
+  {}DD/MM/AAAA & Nome do autor & 1.1 & Motivo da alteração \\
+}
+
+\vspace{1em}
+\subsection*{Revisores}
+\RevisoresTable{
+  [Nome do revisor] & Yank! & [email@yanksolutions.com.br] \\
+}
+
+\vspace{1em}
+\subsection*{Principais Envolvidos / Responsáveis}
+\EnvolvidosTable{
+  Nome & Yank! & Gerente de Projetos & email@yanksolutions.com.br \\
+  {}Nome & \ClientName & Função & email@cliente.com.br \\
+}
+
+\vspace{1em}
+\subsection*{Nota para o Proprietário}
+\footnotesize
+Se você receber uma cópia eletrônica deste documento e imprimi-la, por favor escreva
+seu nome no respectivo campo na capa para controle de documento. Se você receber uma
+cópia impressa deste documento, por favor escreva seu nome na capa, para controle
+de documento.
+\normalsize
+
+\newpage
+
+% ============================================================
+% 2. TÓPICOS PRINCIPAIS
+% ============================================================
+\section*{Tópicos Principais}
+\SectionRule
+
+\subsection*{Objetivo do Projeto}
+[Um parágrafo direto descrevendo o que a automação faz: sistemas acessados,
+ações realizadas de ponta a ponta, e o resultado final entregue.]
+
+\subsection*{Principais Benefícios}
+\begin{enumerate}[leftmargin=1.3cm]
+  \item Ganhar produtividade na operação.
+  \item Liberar o(s) operacional(is) pertencente(s) a esse processo para
+        realizar atividades mais complexas.
+  \item Garantir o cumprimento de todas as atividades do processo.
+  \item Gerar indicadores de desempenho.
+  \item Padronizar a execução do processo de negócio.
+\end{enumerate}
+
+\subsection*{Plano de Teste e Homologação}
+A equipe Yank! responsável pelo desenvolvimento do robô acompanhará sua
+execução por 3 dias úteis. Durante esse período, as inconsistências
+identificadas deverão ser ajustadas antes de colocar o robô na
+responsabilidade da equipe de sustentação da Yank!.
+
+\subsection*{Ferramentas e Acessos Envolvidos}
+\begin{itemize}[leftmargin=1.3cm]
+  \item Framework RPA Yank!
+  \item WebService Yank!
+  \item Painel Yank! --- URL: \url{http://rpa.yanksolutions.com.br:8080/application}
+        \\ Usuário: [A PREENCHER] \quad Senha: [A PREENCHER]
+  \item {}[Sistema do cliente] --- URL: [A PREENCHER] \quad Usuário: [A PREENCHER]
+  \item {}[Outras ferramentas: planilhas de lote, pasta compartilhada, etc.]
+\end{itemize}
+
+\subsection*{Requisitos de Máquina}
+\begin{itemize}[leftmargin=1.3cm]
+  \item Processador: [ex. 4vCPU]
+  \item Memória: [ex. 8GB RAM]
+  \item Disco: [ex. 160 GB]
+  \item SO: [ex. Windows 2012 R2 Datacenter 64bits (ou superior)]
+  \item Banda: [ex. 2,0Mbps]
+  \item Permissões necessárias: [ex. multissessão habilitada]
+\end{itemize}
+
+\subsection*{Premissas Assumidas}
+\begin{itemize}[leftmargin=1.3cm]
+  \item {}[Premissa 1 --- ex.: a planilha de lote é a única fonte de verdade]
+  \item {}[Premissa 2]
+  \item {}[Premissa 3]
+\end{itemize}
+
+\subsection*{Riscos Conhecidos/Identificados}
+\begin{enumerate}[leftmargin=1.3cm]
+  \item {}[Risco 1]
+  \item {}[Risco 2]
+  \item {}[Risco 3]
+\end{enumerate}
+Em qualquer dos casos acima, comunicar aos stakeholders via e-mail:
+\begin{itemize}[leftmargin=1.3cm]
+  \item {}[email@cliente.com.br]
+  \item suporte@yanksolutions.com.br
+\end{itemize}
+
+\subsection*{Status de Execução}
+\StatusExecucaoTable{
+  [Status] & [Descrição] & [Próxima ação] \\
+}
+
+\newpage
+
+% ============================================================
+% 3. DETALHAMENTO FUNCIONAL
+% ============================================================
+\section*{Detalhamento Funcional}
+\SectionRule
+
+\subsection*{Metodologia}
+Com o intuito de facilitar o entendimento do leitor, este documento utilizará
+o conceito de visualização \textbf{passo a passo}. Todas as imagens
+demonstrativas serão compostas por numerações que ditarão a ordem em que as
+atividades devem ser executadas, algumas vezes seguida de uma rápida
+explicação acerca dos campos marcados.
+
+\subsubsection*{Considerações}
+Se algum procedimento interno, integração ou sistema envolvido mudar,
+componentes desta automatização poderão requerer alterações para
+funcionarem corretamente. Sendo assim, em caso de necessidade de mudanças,
+a \textbf{Yank! Solutions} deverá ser notificada previamente para analisar
+o impacto e avaliar o esforço estimado.
+
+\vspace{1em}
+\noindent\textbf{\large 1. Passo a Passo Detalhado}
+\vspace{0.4em}
+
+% ---------- Exemplo de BLOCO (repita a estrutura por macro-etapa) ----------
+\Bloco{BLOCO A --- [NOME DA MACRO-ETAPA, ex.: GATILHO E LEITURA]}
+
+\Passo{1.1}{O robô [ação objetiva --- ex.: monitora a pasta de gatilho (1)]
+e detecta [evento esperado].}
+\Obs{[Regra de negócio, exceção ou SLA relevante a este passo.]}
+\PrintPlaceholder{1.1}{[Descrição da tela --- ou minuto do vídeo de referência]}
+
+\Passo{1.2}{O robô [próxima ação, referenciando elementos de tela entre
+parênteses --- ex.: abre a planilha (1) e extrai o campo X (2)].}
+\Obs{[Detalhe de comportamento especial, se houver.]}
+\PrintPlaceholder{1.2}{[Descrição da tela]}
+
+\Bloco{BLOCO B --- [NOME DA PRÓXIMA MACRO-ETAPA]}
+
+\Passo{2.1}{[Ação do robô nesta etapa.]}
+\PrintPlaceholder{2.1}{[Descrição da tela]}
+
+% ---------- Exemplo de bloco não demonstrado na reunião ----------
+\PendenteMapeamento{
+[Nome do bloco/etapa do escopo contratado que não foi demonstrado na
+reunião.] Descrever o que falta ser mapeado e a ação necessária
+(ex.: agendar nova reunião com o time operacional do cliente para
+demonstrar o fluxo de exceção X).
+}
+
+\end{document}
